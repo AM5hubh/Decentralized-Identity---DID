@@ -312,7 +312,7 @@ verify.post("/", async (c) => {
       });
 
       // realtime-pusher
-      await pusherServer.trigger(
+      await pusherServer.instance.trigger(
         `verifier-${reqData.verifierId}`,
         "new-verification",
         {

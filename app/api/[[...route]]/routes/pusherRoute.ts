@@ -25,7 +25,7 @@ pusherRoutes.post("/auth", async (c) => {
         },
       };
 
-      const authResponse = pusherServer.authorizeChannel(
+      const authResponse = pusherServer.instance.authorizeChannel(
         socketId,
         channel,
         userData,
@@ -34,7 +34,7 @@ pusherRoutes.post("/auth", async (c) => {
       return c.json(authResponse);
     }
     // For private channels
-    const authResponse = pusherServer.authorizeChannel(socketId, channel);
+    const authResponse = pusherServer.instance.authorizeChannel(socketId, channel);
     return c.json(authResponse);
   } catch (error) {
     console.error("Pusher auth error:", error);

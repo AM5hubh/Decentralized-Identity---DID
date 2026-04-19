@@ -102,7 +102,7 @@ export default function VerifierDashboard() {
       fetchVerificationHistory();
 
       const channelName = `verifier-${address}`;
-      const channel = pusherClient.subscribe(channelName);
+      const channel = pusherClient.instance.subscribe(channelName);
 
       const handleNewVerification = (data: VerificationHistoryItem) => {
         console.log("Received new verification:", data);
@@ -114,7 +114,7 @@ export default function VerifierDashboard() {
 
       return () => {
         channel.unbind("new-verification", handleNewVerification);
-        pusherClient.unsubscribe(channelName);
+        pusherClient.instance.unsubscribe(channelName);
       };
     }
   }, [address, activeTab]);
